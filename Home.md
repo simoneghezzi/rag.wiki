@@ -1,6 +1,6 @@
 Welcome to the rag wiki!
 
-## Notes on course: Retrieval Augmented Generation (RAG) by Zain Hasan - Deeplearning.ai
+## Retrieval Augmented Generation (RAG) by Zain Hasan - Deeplearning.ai
 
 Retrieval augmented generation means that an LLM gets help by a retriever, that queries a knowledge base, to answer a prompt, and the retriever adds this information to the prompt, together with the user prompt, to augment the LLM generating the response.
 The information is typically a summary of the chunks found, although it could probably be set to just mention the original texts.
