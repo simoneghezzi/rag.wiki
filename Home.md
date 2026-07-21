@@ -98,12 +98,14 @@ How can I move all the knobs described above, and be sure that I'm improving sea
 I need to build a set of prompts (10, 100, 1000, something that can be achieved with the resources available) and the relevant documents that I expect to be retrieved. This is the source of truth that I can use to measure the performance of my retriever, while I move the knobs.  
 
 Metrics:
-- **recall@k**: % of relevant documents that are actually added to the prompt. 
+- **recall@k**: % of relevant documents that are actually added to the prompt; for large text corpuses, it will stay low by definition, since you only return 10 results. 
 - **precision@k**: % of documents included in the prompt, which are actually relevant
 - **MAP@k = mean average precision at k**: average of precision@k, between 1 and k (see picture below)
 - **MRR@k** = mean reciprocal rank, shows you the rank of the first relevant document produced; 1 means the highest ranked document is always relevant, lower than 1 is probably a bad smell  
   
 <img width="742" height="360" alt="image" src="https://github.com/user-attachments/assets/b621eaf6-f742-4ed0-9572-0e672ef100a3" />  
+  
+<img width="734" height="377" alt="image" src="https://github.com/user-attachments/assets/3ab25a92-5b94-4344-93ad-48051a5c6885" />  
   
 
   
