@@ -58,7 +58,7 @@ This technique has evolved from **TF-IDF** to **BM25** (best-matching 25), where
   
 <img width="695" height="313" alt="image" src="https://github.com/user-attachments/assets/ca78287f-d5fe-4927-a6c7-292f28e8e5e2" />  
 
-BM25 has been the most commonly used method for decades now. It is relatively simple, and works well especially when users use precise terminology in their queries. When this is not the case, we can use semantic search.  
+BM25 has been the most commonly used method for decades now. It is relatively simple, and works well especially when users use precise terminology in their queries, such as product codes or names. When this is not the case, we can use semantic search.  
 
 **Semantic search** uses embedding to find similarities in meaning.  
 Embedding means translating a single word, a sentence, a chunk, or an entire document, into multi-dimensional vector, to then calculate the distance between the prompt and the desired text. This is easy to visualize in 2-dimensions, where you can use the distance between 2 points, as seen in geometry.  
