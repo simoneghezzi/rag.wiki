@@ -89,9 +89,25 @@ RRP scores documents from the 2 lists based on 2 knobs:
 <img width="1374" height="724" alt="image" src="https://github.com/user-attachments/assets/41f43457-88e2-420b-aea6-8c6d9ce06a9c" />  
 
 ### Evals  
+We've seen that there are several knobs to optimize the model:
+- how many top k results do I add to the prompt (typically 5-15)?
+- the 2 knobs from BM25
+- the RRP knobs when I merge semantic with keyword search
 
-How can I move all the knobs of and be sure that I'm improving the search results? The answer is using precision and recall and having a set of prawns and in this case the correct and relevant documents that I expect to be retrieved. This takes some amount of work to generate, but is the best way to optimise your retrieval system.
-Typically, only the first K
+How can I move all the knobs described above, and be sure that I'm improving search results?  
+I need to build a set of prompts (10, 100, 1000, something that can be achieved with the resources available) and the relevant documents that I expect to be retrieved. This is the source of truth that I can use to measure the performance of my retriever, while I move the knobs.  
+
+Metrics:
+- **recall@k**: % of relevant documents that are actually added to the prompt. 
+- **precision@k**: % of documents included in the prompt, which are actually relevant
+- **MAP@k = mean average precision at k**: average of precision@k, between 1 and k (see picture below)
+- **MRR@k** = mean reciprocal rank, shows you the rank of the first relevant document produced; 1 means the highest ranked document is always relevant, lower than 1 is probably a bad smell  
+  
+<img width="742" height="360" alt="image" src="https://github.com/user-attachments/assets/b621eaf6-f742-4ed0-9572-0e672ef100a3" />  
+  
+
+  
+
 
 
 
