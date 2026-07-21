@@ -6,9 +6,9 @@ Retrieval augmented generation means that an LLM gets help by a retriever, that 
 The information is typically a summary of the chunks found, although it could probably be set to just mention the original texts.  
 The idea is to give the LLM access to information that the LLM was not trained on, i.e. private documents or a code base.  
 The response is more grounded, up to date, and can cite sources, allowing the user to check them.  
-
+  
 <img width="762" height="343" alt="image" src="https://github.com/user-attachments/assets/79fefcd8-018b-4695-91b5-6fdb863b6a54" />
-
+  
 <img width="762" height="130" alt="image" src="https://github.com/user-attachments/assets/d9b36d36-3108-49e8-9926-be2c4dde7c14" />
 
 The retriever is essentially a simple search engine: when you give it a prompt, the retriever ranks documents that are most relevant to the prompt and adds the full content of such documents to the prompt, typically in a json format, i.e. including metadata such as date, title, text, author, etc.  
@@ -27,12 +27,13 @@ It uses 3 complementary techniques to find the most relevant documents:
     - Page Rank belongs to this category: it has nothing to do with the actual content, but ranks pages based on how popular they are   
   
 Each has pros and cons, and their use in combination improves performance.  
-
+  
 <img width="490" height="428" alt="image" src="https://github.com/user-attachments/assets/d4751fe8-be6e-4960-b355-ed08cb66ded1" />
 **Metadata filtering** is the easiest of the 3, using declarative criteria to filter results based on context, user, or other structured data associated with the text in question.   
 The more relevant metadata you can assign to a text, the better the search results will be. Graph would be one, but also simpler info would work.  
   
 **Keyword search**  has been the standard search technique for decades; searches for words in common with the prompt.    
+  
   <img width="727" height="346" alt="image" src="https://github.com/user-attachments/assets/de7409db-737e-4fe5-870b-6fb1a92045fc" />   
 It counts the frequency of each prompt word in each document and gives a reward to the words which are frequent in a document AND less frequent included in the knowledge base. 
 More in detail:  
@@ -40,17 +41,21 @@ More in detail:
   - a table is generated where each row is a word, and each column is a document, so that all words in all documents are included  
   - in order to penalize longer documents, which by nature are more lokely to contain a word, we divide the count of word occurrences by the total words in the document (**keyword density** is fine, since hopefully we don't have to deal with keyword spamming from creators who want to come higher in search results!)
   - this table is created before any query as taken place  
+  
   <img width="540" height="365" alt="image" src="https://github.com/user-attachments/assets/e4503080-59b4-435b-a592-94248c17c650" />  
   - this table also includes a column showing the % of documents in the knowledge base, that contain that word. We flip this, to give more weigth to the rare words ("pizza"), in comparison to frequent words ("the", "get", etc.); we smooth this otherwise excessive reward, it by applying a log; this is called **IDF = inverse document frequency**  
+  
   <img width="708" height="376" alt="image" src="https://github.com/user-attachments/assets/17a52739-ebd6-4e90-a2f3-d8d8f02ef333" />  
   - when a prompt is given, a bag of words is created from it and joined to the previous table
   - each document is ranked based on the method above  
 
-This technique has evolved from 
-<img width="708" height="376" alt="image" src="https://github.com/user-attachments/assets/f19d3f62-c65b-4eae-9ecf-b92519fa4530" />
-
-**BM25** (best-matching 25) 
+This technique has evolved from **TF-IDF** to **BM25** (best-matching 25), where BM25 introduced 2 knobs to smoothen:  
+  - the reward for keyword density (1.2-->max smooth to 2-->default) 
+  - the penalization for longer documents  
   
+<img width="695" height="313" alt="image" src="https://github.com/user-attachments/assets/ca78287f-d5fe-4927-a6c7-292f28e8e5e2" />  
+
+
 
 
 
