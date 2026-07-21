@@ -82,8 +82,10 @@ Typically, a retriever uses all 3 approaces described above:
 
 RRP scores documents from the 2 lists based on 2 knobs:
 1. Reward for being highly ranked in a list; "k" smooths this reward  
+  
 <img width="748" height="292" alt="image" src="https://github.com/user-attachments/assets/5014a1e4-e178-46e8-a93a-1bb6e975ed90" />  
 2. Weight between semantic and keyword (current default is 0.7 semantic)  
+  
 <img width="1374" height="724" alt="image" src="https://github.com/user-attachments/assets/41f43457-88e2-420b-aea6-8c6d9ce06a9c" />  
 
 
