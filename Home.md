@@ -160,7 +160,17 @@ Which one to use?
 Trade-off will guide you to the best decision for your use case. Start with simple approaches, and evaluate upgrading if costs and benefits make sense.
 
  
- 
+ ### Prompt re-writing  
+This is possibly the single biggest improvement in your retrieval performance, also mentioned by Databricks as a key driver for performance improvement.  
+Having an LLM re-write the user prompt, to align with the contents of the RAG, helps greatly  
+  
+<img width="744" height="378" alt="image" src="https://github.com/user-attachments/assets/8b56b34c-1074-4107-bdba-4c35f1f7346a" />  
+  
+<img width="736" height="385" alt="image" src="https://github.com/user-attachments/assets/a01ecefe-7570-4dde-91e7-c7830f01a5ea" />  
+  
+Other, more sophisticated methods to improve the user prompt:
+- Named entity recognition: flags people names, locations, dates, etc.
+- Hypothetical document embeddings (HyDE): created a hypothetical, perfect quality search result, based on the type of documents in your RAG
  
 
 
