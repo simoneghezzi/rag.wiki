@@ -27,7 +27,8 @@ It uses 3 complementary techniques to find the most relevant documents:
   
 Each has pros and cons, and their use in combination improves performance.  
   
-<img width="490" height="428" alt="image" src="https://github.com/user-attachments/assets/d4751fe8-be6e-4960-b355-ed08cb66ded1" />
+<img width="490" height="428" alt="image" src="https://github.com/user-attachments/assets/d4751fe8-be6e-4960-b355-ed08cb66ded1" />  
+  
 **Metadata filtering** is the easiest of the 3, using declarative criteria to filter results based on context, user, or other structured data associated with the text in question.   
 The more relevant metadata you can assign to a text, the better the search results will be. Graph would be one, but also simpler info would work.  
   
@@ -43,9 +44,11 @@ More in detail:
   - this table is created before any query as taken place  
   
   <img width="540" height="365" alt="image" src="https://github.com/user-attachments/assets/e4503080-59b4-435b-a592-94248c17c650" />  
+  
   - this table also includes a column showing the % of documents in the knowledge base, that contain that word. We flip this, to give more weigth to the rare words ("pizza"), in comparison to frequent words ("the", "get", etc.); we smooth this otherwise excessive reward, it by applying a log; this is called **IDF = inverse document frequency**  
   
   <img width="708" height="376" alt="image" src="https://github.com/user-attachments/assets/17a52739-ebd6-4e90-a2f3-d8d8f02ef333" />  
+  
   - when a prompt is given, a bag of words is created from it and joined to the previous table
   - each document is ranked based on the method above  
 
