@@ -20,8 +20,8 @@ Typically, vector databases are used for fast retrieval, but it seems that relat
 At high level, the retriever has access to a knowledge base, which is essentially a bunch of text files.
 It uses 3 complementary techniques to find the most relevant documents:    
   - Keyword search (exact words)  
-    - TF-IDF  
-    - BM25  
+    - TF-IDF (original approach)  
+    - BM25 (refined approach)  
   - Semantic search (overall meaning)  
   - Metadata filtering (date, user profile, user location, IAM, graph charts, etc.) to narrow down results from the previous two methods   
     - Page Rank belongs to this category: it has nothing to do with the actual content, but ranks pages based on how popular they are   
@@ -33,22 +33,23 @@ Each has pros and cons, and their use in combination improves performance.
 The more relevant metadata you can assign to a text, the better the search results will be. Graph would be one, but also simpler info would work.  
   
 **Keyword search**  has been the standard search technique for decades; searches for words in common with the prompt.    
-<img width="727" height="346" alt="image" src="https://github.com/user-attachments/assets/de7409db-737e-4fe5-870b-6fb1a92045fc" />   
-TF-IDF counts the frequency of each prompt word in each document and gives a prize to the words which are less frequently included in the knowledge based. More in detail:
+  <img width="727" height="346" alt="image" src="https://github.com/user-attachments/assets/de7409db-737e-4fe5-870b-6fb1a92045fc" />   
+It counts the frequency of each prompt word in each document and gives a reward to the words which are frequent in a document AND less frequent included in the knowledge base. 
+More in detail:  
   - each document in the knowledge base, as well as the prompt, are treated like a **bag of words**, which is a word frequency vector; for each word in each document there is a column showing how many times this word appears in the document or in the prompt. This is called **TF = term frequency**
   - a table is generated where each row is a word, and each column is a document, so that all words in all documents are included  
   - in order to penalize longer documents, which by nature are more lokely to contain a word, we divide the count of word occurrences by the total words in the document (**keyword density** is fine, since hopefully we don't have to deal with keyword spamming from creators who want to come higher in search results!)
   - this table is created before any query as taken place  
-<img width="540" height="365" alt="image" src="https://github.com/user-attachments/assets/e4503080-59b4-435b-a592-94248c17c650" />  
-  
-
-  - this table also includes a column showing the % of documents in the knowledge base, that contain that word. We flip this, to give more weigth to the rare words ("pizza"), in comparison to frequent words ("the", "get", etc.); this is called **IDF = inverse document frequency**  
-  
-<img width="701" height="262" alt="image" src="https://github.com/user-attachments/assets/7f007f7d-6d44-4ddb-a9bb-a297b58878b7" />  
-
-  
+  <img width="540" height="365" alt="image" src="https://github.com/user-attachments/assets/e4503080-59b4-435b-a592-94248c17c650" />  
+  - this table also includes a column showing the % of documents in the knowledge base, that contain that word. We flip this, to give more weigth to the rare words ("pizza"), in comparison to frequent words ("the", "get", etc.); we smooth this otherwise excessive reward, it by applying a log; this is called **IDF = inverse document frequency**  
+  <img width="708" height="376" alt="image" src="https://github.com/user-attachments/assets/17a52739-ebd6-4e90-a2f3-d8d8f02ef333" />  
   - when a prompt is given, a bag of words is created from it and joined to the previous table
-  - 
+  - each document is ranked based on the method above  
+
+This technique has evolved from 
+<img width="708" height="376" alt="image" src="https://github.com/user-attachments/assets/f19d3f62-c65b-4eae-9ecf-b92519fa4530" />
+
+**BM25** (best-matching 25) 
   
 
 
