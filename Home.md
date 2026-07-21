@@ -33,7 +33,8 @@ The more relevant metadata you can assign to a text, the better the search resul
   
 **Keyword search**  has been the standard search technique for decades; searches for words in common with the prompt.    
   
-  <img width="727" height="346" alt="image" src="https://github.com/user-attachments/assets/de7409db-737e-4fe5-870b-6fb1a92045fc" />   
+  <img width="350" height="180" alt="image" src="https://github.com/user-attachments/assets/de7409db-737e-4fe5-870b-6fb1a92045fc" />   
+  
 It counts the frequency of each prompt word in each document and gives a reward to the words which are frequent in a document AND less frequent included in the knowledge base. 
 More in detail:  
   - each document in the knowledge base, as well as the prompt, are treated like a **bag of words**, which is a word frequency vector; for each word in each document there is a column showing how many times this word appears in the document or in the prompt. This is called **TF = term frequency**
