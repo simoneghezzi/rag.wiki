@@ -62,11 +62,13 @@ Embedding means translating a single word, a sentence, a chunk, or an entire doc
 
 
 <img width="334" height="242" alt="image" src="https://github.com/user-attachments/assets/682b837c-cb5d-42c0-8a49-0904fd663abc" />  
+  
 In multi-dimensional space (typically 100s to 1000s), the 2 methods to measure the distance are:
   - Cosine similarity (compares directions of vectors)  
   - DOT product (compares direction and length of vectors)  
-
-<img width="634" height="267" alt="image" src="https://github.com/user-attachments/assets/957d027c-797d-4c0c-88ac-9880363d294d" />  
+  
+<img width="634" height="267" alt="image" src="https://github.com/user-attachments/assets/957d027c-797d-4c0c-88ac-9880363d294d" />   
+  
 The process relies on the embedding, which is trained specifically for this task, and is not, as one might think, based on the LLM training:  
   - First, the model is initializes with millions of pieces of text; the model assigns to each of them a random vector location  
   - Then, each text is shown to the model in pair with another of those texts, and these pairs are labeled as "positive" (similar) or "negative" (not-similar); as the model proceeds, it edits the random multi-dimensional locations to reflect these distances, i.e. moving positive pairs closer and negative pairs further away. This is repeated a few times until the performance is optimal  
@@ -77,6 +79,7 @@ Open source and API embeddings exist, so you don't need to even fine-tune them; 
 Typically, a retriever uses all 3 approaces described above:  
 
 <img width="700" height="300" alt="image" src="https://github.com/user-attachments/assets/32c62cbc-5b41-4d38-a744-01724a9a1350" />  
+  
   - You get 2 lists of results from keyword search and semantic search
   - Metadata filter removes some of them
   - Then, the remaining results are combined using a technique called **reciprocal rank fusion (RRP)**
