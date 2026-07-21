@@ -17,11 +17,10 @@ Also note that we are working with clean data already, i.e. documents are nicely
 Typically, vector databases are used for fast retrieval, but it seems that relational databases could also be used, or will soon converge to offer that kind of service, similar to what Posgres, Snowflake and Databricks do.  
 
 ### How retrieval works  
-At high level, the retriever has access to a knowledge base, which is essentially a bunch of text files.
+At high level, the retriever has access to a knowledge base, which is essentially a bunch of text files.  
 It uses 3 complementary techniques to find the most relevant documents:    
   - Keyword search (exact words)  
-    - TF-IDF (original approach)  
-    - BM25 (refined approach)  
+    - TF-IDF (original approach) --> BM25 (refined approach)  
   - Semantic search (overall meaning)  
   - Metadata filtering (date, user profile, user location, IAM, graph charts, etc.) to narrow down results from the previous two methods   
     - Page Rank belongs to this category: it has nothing to do with the actual content, but ranks pages based on how popular they are   
@@ -54,6 +53,41 @@ This technique has evolved from **TF-IDF** to **BM25** (best-matching 25), where
   - the penalization for longer documents  
   
 <img width="695" height="313" alt="image" src="https://github.com/user-attachments/assets/ca78287f-d5fe-4927-a6c7-292f28e8e5e2" />  
+
+BM25 has been the most commonly used method for decades now. It is relatively simple, and works well especially when users use precise terminology in their queries. When this is not the case, we can use semantic search.  
+
+**Semantic search** uses embedding to find similarities in meaning.  
+Embedding means translating a single word, a sentence, a chunk, or an entire document, into multi-dimensional vector, to then calculate the distance between the prompt and the desired text. This is easy to visualize in 2-dimensions, where you can use the distance between 2 points, as seen in geometry.  
+
+
+<img width="334" height="242" alt="image" src="https://github.com/user-attachments/assets/682b837c-cb5d-42c0-8a49-0904fd663abc" />  
+In multi-dimensional space (typically 100s to 1000s), the 2 methods to measure the distance are:
+  - Cosine similarity (compares directions of vectors)  
+  - DOT product (compares direction and length of vectors)  
+
+<img width="634" height="267" alt="image" src="https://github.com/user-attachments/assets/957d027c-797d-4c0c-88ac-9880363d294d" />  
+The process relies on the embedding, which is trained specifically for this task, and is not, as one might think, based on the LLM training:  
+  - First, the model is initializes with millions of pieces of text; the model assigns to each of them a random vector location  
+  - Then, each text is shown to the model in pair with another of those texts, and these pairs are labeled as "positive" (similar) or "negative" (not-similar); as the model proceeds, it edits the random multi-dimensional locations to reflect these distances, i.e. moving positive pairs closer and negative pairs further away. This is repeated a few times until the performance is optimal  
+  - Note how semantic vectors are essentially random, do not have specific meaning; if you train the vector a second time, it will assign totally different vectors to the same texts  
+  
+Open source and API embeddings exist, so you don't need to even fine-tune them; however, it's good to know how they work, so you can use them properly and understand their mechanism and limitations.  
+
+Typically, a retriever uses all 3 approaces described above:  
+
+<img width="1424" height="585" alt="image" src="https://github.com/user-attachments/assets/32c62cbc-5b41-4d38-a744-01724a9a1350" />  
+  - You get 2 lists of results from keyword search and semantic search
+  - Metadata filter removes some of them
+  - Then, the remaining results are combined using a technique called **reciprocal rank fusion (RRP)**
+
+RRP scores documents from the 2 lists based on 2 knobs:
+1. Reward for being highly ranked in a list; "k" smooths this reward  
+<img width="748" height="292" alt="image" src="https://github.com/user-attachments/assets/5014a1e4-e178-46e8-a93a-1bb6e975ed90" />  
+2. Weight between semantic and keyword (current default is 0.7 semantic)  
+<img width="1374" height="724" alt="image" src="https://github.com/user-attachments/assets/41f43457-88e2-420b-aea6-8c6d9ce06a9c" />  
+
+
+
 
 
 
