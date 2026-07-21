@@ -76,7 +76,7 @@ Open source and API embeddings exist, so you don't need to even fine-tune them; 
 
 Typically, a retriever uses all 3 approaces described above:  
 
-<img width="1424" height="585" alt="image" src="https://github.com/user-attachments/assets/32c62cbc-5b41-4d38-a744-01724a9a1350" />  
+<img width="700" height="300" alt="image" src="https://github.com/user-attachments/assets/32c62cbc-5b41-4d38-a744-01724a9a1350" />  
   - You get 2 lists of results from keyword search and semantic search
   - Metadata filter removes some of them
   - Then, the remaining results are combined using a technique called **reciprocal rank fusion (RRP)**
