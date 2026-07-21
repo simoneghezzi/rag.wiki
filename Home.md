@@ -114,6 +114,58 @@ Metrics:
   
 <img width="734" height="377" alt="image" src="https://github.com/user-attachments/assets/3ab25a92-5b94-4344-93ad-48051a5c6885" />  
   
+### Putting it in Production  
+With 1000-dimentional embeddings and 500 words per page AND 500 words per chunk, Semantic search can be done:  
+- In Numpy, until knowledge bases of 20k pages = 20k chunks  
+- in pgvector (extension of PosgreSQL) until 200k pages = 200k chunks  
+- Dedicated vector database above that, or whenever search is slow for the user (i.e. 200+ ms)  
+The reason is that numpy and relational databases use KNN algotythm for vector search; this algorythm compares the vector of the prompt with each chink in the knowledge mase, ranks them ansd returns the top k. This is the best way to do it, but it scales linearly with chunks, which can become an issue with scale.  
+Vector databases use more efficient algorythms that scale logarythmically, speeding up document search at scale. they follow a heuristic approach, i.e. not finding the absolute best match, but a local optimum, which works well with millions+ of chinks, but less well for company policies.  
+- ANN = approximate nearest neighbour, in particular an algo called NSW = navigable small world; it creates a proximity graph among vectors in the knowledge base which are close to each other, i.e. the 3-5 closest. then the prompt vector is compared with a random vector and then compared with the neighbours, looking for a closer match; it stops when no neighbour is closer.   
+- HNSW is similar, but even more aggressive, creating a 1% and 10% samples of the nodes, navigating the 1% sample same as above to find a local optimum, then moving to the 10% sample, repeating, then to the full size.  
+
+In this course, we will use [Weaviate](https://weaviate.io/), an open-source vector database; you can use any other, which provides similar features.  
+Note that the vector database does not normally include the embedding model.  
+However, it does provide tools not only for semantic search, but also for keyword search and hybrid search.  
+
+### Chunking  
+If you need to vectorize a book, it would be difficult to compress it to one single meaning; splitting it into sentences or paragraphs would be probably better.  
+Moreover, embedding models have currently narrow limitations and can only embed a few hundred words at a time. The LLM also has a million tokens context window, so it needs smaller citations from inside the book, in the same way that a person would look up one page of the book.  
+Chunking allows to isolate parts of text which are small enough to be read by the user, and large enough to give enough context.  
+The simplest way is to use a fixed-size (250-500 characters) chunking strategy, with a 10-20% overlap. The length also depends on the prompt, i.e. history of Git works better with longer chinks, while "how do I commit?" works better with a shorter text.    
+Fixed-size chunking can be set on characters, words, or tokens.  
+Another method would be to split on new line, or dot, or other context separators (i.e. <p> for HTML documents); this method is called **recursive character text splitting**; one limitation is that titles get separated from their own text, so this gets normally corrected.  
+    
+<img width="687" height="244" alt="image" src="https://github.com/user-attachments/assets/f6d8c75f-e861-4ee3-bcbe-4a9abd8194cb" />  
+  
+Normally these 2 methods are combined, i.e. split chapters, split paragraphs, but then split each long paragraph using fixed-size.     
+Or different sizes of fixed-size plus different character splits, until you reach the best performance in evals.  
+Chunks can inherit metadata from their source document, including the specific location of the chunk within the document, but also chapter name, file name, chunk number, etc.    
+These metadata can also be used to improve the search results, i.e. in the example in the course, the prompt asks "history of Git", from this [book](https://git-scm.com/book/en/v2). As you can see, there's a whole sub-chapter (1.2 [A Short History of Git](https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git)) which should be the one to be used for the response. This shows you how metadata filtering can dramatically improve retrieval quality, while also speeding up the search by limiting the chunks to be searched.  
+
+So far chunking is somehow deterministic; this can split text in a way that destroys meaning, as in this example:  
+  
+<img width="463" height="144" alt="image" src="https://github.com/user-attachments/assets/56de03a5-8743-4fe0-9bde-b625d819952c" />  
+  
+More computationally expensive techniques can cover such cases:
+- **semantic chunking**: each sentence is vectorized and compared with the following sentence; if they are different over a defined threshold, the chunk is cut there. This dramatically improves precision and recall. Expensive computationally and also to maintain.   
+- **LLM chunking**: an LLM is a master in such cases, but costs a lot (as of 2026) to make it go through entire text collections. it can chunk based on meaning, similar to semantic chunking. Expensive computationally and also to maintain.
+- **Context-aware chunking**: an LLM can also add metadata/context to each chunk, such as a short title; this is cheaper and can go on top of any other chunking method, recommended as a first improvement over fixed-size or character splitting.
+  
+<img width="712" height="188" alt="image" src="https://github.com/user-attachments/assets/e5653b4b-2843-4f1c-b370-16597c7be57b" />  
+  
+<img width="751" height="415" alt="image" src="https://github.com/user-attachments/assets/b73b2bc7-1b95-4d3f-903e-36b30181ab21" />  
+  
+Which one to use?
+Trade-off will guide you to the best decision for your use case. Start with simple approaches, and evaluate upgrading if costs and benefits make sense.
+
+ 
+ 
+ 
+
+
+
+
 
   
 
