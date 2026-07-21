@@ -33,12 +33,20 @@ Each has pros and cons, and their use in combination improves performance.
 The more relevant metadata you can assign to a text, the better the search results will be. Graph would be one, but also simpler info would work.  
   
 **Keyword search**  has been the standard search technique for decades; searches for words in common with the prompt.    
-<img width="727" height="346" alt="image" src="https://github.com/user-attachments/assets/de7409db-737e-4fe5-870b-6fb1a92045fc" />
+<img width="727" height="346" alt="image" src="https://github.com/user-attachments/assets/de7409db-737e-4fe5-870b-6fb1a92045fc" />   
 TF-IDF counts the frequency of each prompt word in each document and gives a prize to the words which are less frequently included in the knowledge based. More in detail:
   - each document in the knowledge base, as well as the prompt, are treated like a **bag of words**, which is a word frequency vector; for each word in each document there is a column showing how many times this word appears in the document or in the prompt. This is called **TF = term frequency**
-  - a table is generated where each row is a word, and each column is a document, so that all words in all documents are included
-  - this table is created before any query as taken place
-  - this table also includes a total showing how many times each word occurs in the whole knowledge base. This helps understand how rare or our frequent each word is, and will be used to give more weigth to the rare words ("pizza"), in comparison to frequent words ("the", "get", etc.); this is called **IDF = inverse frequency**
+  - a table is generated where each row is a word, and each column is a document, so that all words in all documents are included  
+  - in order to penalize longer documents, which by nature are more lokely to contain a word, we divide the count of word occurrences by the total words in the document (**keyword density** is fine, since hopefully we don't have to deal with keyword spamming from creators who want to come higher in search results!)
+  - this table is created before any query as taken place  
+<img width="540" height="365" alt="image" src="https://github.com/user-attachments/assets/e4503080-59b4-435b-a592-94248c17c650" />  
+  
+
+  - this table also includes a column showing the % of documents in the knowledge base, that contain that word. We flip this, to give more weigth to the rare words ("pizza"), in comparison to frequent words ("the", "get", etc.); this is called **IDF = inverse document frequency**  
+  
+<img width="701" height="262" alt="image" src="https://github.com/user-attachments/assets/7f007f7d-6d44-4ddb-a9bb-a297b58878b7" />  
+
+  
   - when a prompt is given, a bag of words is created from it and joined to the previous table
   - 
   
