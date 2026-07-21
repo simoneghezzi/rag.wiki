@@ -88,7 +88,10 @@ RRP scores documents from the 2 lists based on 2 knobs:
   
 <img width="1374" height="724" alt="image" src="https://github.com/user-attachments/assets/41f43457-88e2-420b-aea6-8c6d9ce06a9c" />  
 
+### Evals  
 
+How can I move all the knobs of and be sure that I'm improving the search results? The answer is using precision and recall and having a set of prawns and in this case the correct and relevant documents that I expect to be retrieved. This takes some amount of work to generate, but is the best way to optimise your retrieval system.
+Typically, only the first K
 
 
 
