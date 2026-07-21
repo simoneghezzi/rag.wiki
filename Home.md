@@ -87,7 +87,7 @@ RRP scores documents from the 2 lists based on 2 knobs:
   
 <img width="748" height="292" alt="image" src="https://github.com/user-attachments/assets/5014a1e4-e178-46e8-a93a-1bb6e975ed90" />  
   
-<img width="1374" height="724" alt="image" src="https://github.com/user-attachments/assets/41f43457-88e2-420b-aea6-8c6d9ce06a9c" />  
+<img width="700" height="300" alt="image" src="https://github.com/user-attachments/assets/41f43457-88e2-420b-aea6-8c6d9ce06a9c" />  
 
 ### Evals  
 We've seen that there are several knobs to optimize the model:
