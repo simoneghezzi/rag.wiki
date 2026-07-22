@@ -2,7 +2,7 @@ Welcome to the rag wiki!
 
 ## Retrieval Augmented Generation (RAG) by Zain Hasan - Deeplearning.ai
 
-Retrieval augmented generation means that an LLM gets help by a retriever, that queries a knowledge base, to answer a prompt, and the retriever adds this information to the prompt, together with the user prompt, to augment the LLM generating the response.  
+Retrieval augmented generation means that an LLM gets help by a retriever, that queries a knowledge base for documents that can be relevant for the prompt; the retriever adds this information to the user prompt, to augment the LLM generating the response.  
 The information is presented like for any other search engine, i.e. adds chunks of the original texts to the user prompt, for the LLM to process.  
 The idea is to give the LLM access to information that the LLM was not trained on, i.e. private documents or a code base.  
 The response is more grounded, up to date, and can cite sources, allowing the user to check them.  
@@ -17,14 +17,21 @@ Also note that we are working with clean data already, i.e. documents are nicely
 Typically, vector databases are used for fast retrieval, but it seems that relational databases could also be used, i.e. pgvector from Posgres, maybe Snowflake and Databricks also offer something or will soon do.  
 
 ### How retrieval works  
-At high level, the retriever has access to a knowledge base, which is essentially a bunch of text files.  
-It uses 3 complementary techniques to find the most relevant documents, given the prompt:    
+At high level, a retriever has access to a knowledge base, which is essentially a bunch of text files.  
+
+To achieve this result, uses at least 4 complementary techniques to find the most relevant documents, given the prompt:    
+  - Query re-writing: the prompt is re-written to be more in line with the knowledge base, and then embedded and compared with the documents
   - Keyword search (exact words)  
     - TF-IDF (original approach) --> BM25 (refined approach)  
   - Semantic search (overall meaning)  
+    - bi-encoder chunk-based (default)
+    - ColBERT (if quality is everything, i.e. Legal and Medical)
+    - cross-encoder (final re-ranking)
   - Metadata filtering (date, user profile, user location, IAM, graph charts, etc.) to narrow down results from the previous two methods   
 
-On top of those, there are techniques to improve both the input (i.e. improve the user prompt via query re-writing) and the output (via re-ranking; think of google's page rank: it has nothing to do with the actual content, but ranks pages based on how popular they are.     
+On top of those, one can be creative and add other techniques to improve both the input and/or the output.
+Think of google's page rank: it has nothing to do with the actual content, but ranks pages based on how popular they are.     
+For a Legal LLM, think of supreme court rulings citing other rulings; these rulings are more important if they get cited more often than others.
   
 Each has pros and cons, and their use in combination improves performance.  
   
@@ -63,8 +70,7 @@ BM25 has been the most commonly used method for decades now. It is relatively si
 
 **Semantic search** uses embedding to find similarities in meaning.  
 Embedding means translating a single word, a sentence, a chunk, or an entire document, into multi-dimensional vector, to then calculate the distance between the prompt and the desired text. This is easy to visualize in 2-dimensions, where you can use the distance between 2 points, as seen in geometry.  
-
-
+  
 <img width="334" height="242" alt="image" src="https://github.com/user-attachments/assets/682b837c-cb5d-42c0-8a49-0904fd663abc" />  
   
 In multi-dimensional space (typically 100s to 1000s), the 2 methods to measure the distance are:
@@ -174,6 +180,30 @@ Other, more sophisticated methods to improve the user prompt:
 - Hypothetical document embeddings (HyDE): created a hypothetical, perfect quality search result, based on the type of documents in your RAG
  
 
+The current design, as of 2026, is that every chunk of every document in the knowledge base, before any prompt is given by the user, is encoded with one-time or with daily batch processes, into a vector that somehow captures the meaning of the chunk, compressing it into a vector of 100-1000 numbers, instead of 100 words. When the user submits a prompt, the same is done with the prompt, and the 2 vectors are then compared; the top 10 chunks that are closest to the user prompt, are returned and added to the user prompt. This method is called **bi-encoder**  
+However, there are other possible architectures which provide better quality but are much much slower:  
+- **Cross-encoder**: concatenates the prompt with each document and a relevance score is calculated. It almost always performs better than bi-encoder, but encodes each document at the moment of user prompt, making wait times pretty long, minutes maybe.  
+- **LMM re-ranking**: even more expensive than cross-encoder, performs similar results, so as of 2026 not economically sensible.
+- **ColBERT** (Contextualized late interaction over BERT): provider quality almost at the level of cross-encoding, at decent speed; the major cost is 10x more vector storage; used in legal and medical fields where accuracy is extremely important. Like bi-encoder, documents are embedded beforehand, not in chunks, but at token level; the same for the prompt. the tokens are then put into a matrix and for each row of the matrix (i.e. for each token in the prompt), the distance is calculated with each token of the document; the document token with the closest distance is identified and its distance summed up with all other closest distances between other tokens in the prompt and the tokens in the document. the sum gives a MaxSim; the documents with the best MaxSim are the relevant ones.  
+
+  
+<img width="910" height="441" alt="image" src="https://github.com/user-attachments/assets/bf190a93-7be0-429c-95a1-6b487c37af67" />  
+  
+
+### Re-ranking
+Re-ranking is done after retrieval, and the results are re-ranked using a more expensive method. 
+The above methods are very expensive, but can be easily used for the final re-ranking, i.e. after the text and semantic searched have produced a list of relevant documents, narrow down this list using a cross-encoder. Vector databases offer this as a standard feature, very easy to implement.  
+So essentially, the initial retrieval is kept a bit broader, to capture more relevant results, and then the re-ranking cuts the non-relevant results and only keep the really relevant ones.  
+  
+<img width="916" height="362" alt="image" src="https://github.com/user-attachments/assets/1a21aae3-597c-420d-a1f1-4e47f982c572" />  
+    
+<img width="920" height="482" alt="image" src="https://github.com/user-attachments/assets/dbdefd91-511e-4339-87d2-dc072b119d1f" />  
+  
+<img width="495" height="473" alt="image" src="https://github.com/user-attachments/assets/72e0bdde-ab57-4be6-a18d-1b6e8a8e4d8b" />  
+  
+
+
+   
 
 
 
