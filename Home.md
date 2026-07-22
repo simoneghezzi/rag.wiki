@@ -197,9 +197,9 @@ So essentially, the initial retrieval is kept a bit broader, to capture more rel
   
 <img width="916" height="362" alt="image" src="https://github.com/user-attachments/assets/1a21aae3-597c-420d-a1f1-4e47f982c572" />  
     
-<img width="920" height="482" alt="image" src="https://github.com/user-attachments/assets/dbdefd91-511e-4339-87d2-dc072b119d1f" />  
+<img width="460" height="241" alt="image" src="https://github.com/user-attachments/assets/dbdefd91-511e-4339-87d2-dc072b119d1f" />  
   
-<img width="495" height="473" alt="image" src="https://github.com/user-attachments/assets/72e0bdde-ab57-4be6-a18d-1b6e8a8e4d8b" />  
+<img width="250" height="236" alt="image" src="https://github.com/user-attachments/assets/72e0bdde-ab57-4be6-a18d-1b6e8a8e4d8b" />  
   
 
 
