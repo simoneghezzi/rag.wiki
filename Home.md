@@ -3,7 +3,7 @@ Welcome to the rag wiki!
 ## Retrieval Augmented Generation (RAG) by Zain Hasan - Deeplearning.ai
 
 Retrieval augmented generation means that an LLM gets help by a retriever, that queries a knowledge base, to answer a prompt, and the retriever adds this information to the prompt, together with the user prompt, to augment the LLM generating the response.  
-The information is typically a summary of the chunks found, although it could probably be set to just mention the original texts.  
+The information is presented like for any other search engine, i.e. adds chunks of the original texts to the user prompt, for the LLM to process.  
 The idea is to give the LLM access to information that the LLM was not trained on, i.e. private documents or a code base.  
 The response is more grounded, up to date, and can cite sources, allowing the user to check them.  
   
@@ -13,17 +13,18 @@ The response is more grounded, up to date, and can cite sources, allowing the us
 
 The retriever is essentially a simple search engine: when you give it a prompt, the retriever ranks documents that are most relevant to the prompt and adds the full content of such documents to the prompt, typically in a json format, i.e. including metadata such as date, title, text, author, etc.  
 Like with current search engines, this mechanism needs manual fine tuning at the moment.  
-Also note that we are working with clean data already, i.e. documents are nicely stored as json. Real life requires steps to convert i.e. pdf documents to this format.     
-Typically, vector databases are used for fast retrieval, but it seems that relational databases could also be used, or will soon converge to offer that kind of service, similar to what Posgres, Snowflake and Databricks do.  
+Also note that we are working with clean data already, i.e. documents are nicely stored as json. Real life requires steps to convert i.e. pdf documents to this format, and also be split in chunks that are digestible to the encoder.    
+Typically, vector databases are used for fast retrieval, but it seems that relational databases could also be used, i.e. pgvector from Posgres, maybe Snowflake and Databricks also offer something or will soon do.  
 
 ### How retrieval works  
 At high level, the retriever has access to a knowledge base, which is essentially a bunch of text files.  
-It uses 3 complementary techniques to find the most relevant documents:    
+It uses 3 complementary techniques to find the most relevant documents, given the prompt:    
   - Keyword search (exact words)  
     - TF-IDF (original approach) --> BM25 (refined approach)  
   - Semantic search (overall meaning)  
   - Metadata filtering (date, user profile, user location, IAM, graph charts, etc.) to narrow down results from the previous two methods   
-    - Page Rank belongs to this category: it has nothing to do with the actual content, but ranks pages based on how popular they are   
+
+On top of those, there are techniques to improve both the input (i.e. improve the user prompt via query re-writing) and the output (via re-ranking; think of google's page rank: it has nothing to do with the actual content, but ranks pages based on how popular they are.     
   
 Each has pros and cons, and their use in combination improves performance.  
   
