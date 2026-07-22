@@ -161,7 +161,7 @@ Which one to use?
 Trade-off will guide you to the best decision for your use case. Start with simple approaches, and evaluate upgrading if costs and benefits make sense.
 
  
- ### Prompt re-writing  
+ ### Query (=prompt) re-writing  
 This is possibly the single biggest improvement in your retrieval performance, also mentioned by Databricks as a key driver for performance improvement.  
 Having an LLM re-write the user prompt, to align with the contents of the RAG, helps greatly  
   
