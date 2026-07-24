@@ -1,5 +1,3 @@
-Welcome to the rag wiki!
-
 ## Retrieval Augmented Generation (RAG) by Zain Hasan - Deeplearning.ai
 
 Retrieval augmented generation means that an LLM gets help by a retriever, that queries a knowledge base for documents that can be relevant for the prompt; the retriever adds this information to the user prompt, to augment the LLM generating the response.  
@@ -23,10 +21,10 @@ To achieve this result, uses at least 4 complementary techniques to find the mos
   - Query re-writing: the prompt is re-written to be more in line with the knowledge base, and then embedded and compared with the documents
   - Keyword search (exact words)  
     - TF-IDF (original approach) --> BM25 (refined approach)  
-  - Semantic search (overall meaning)  
-    - bi-encoder chunk-based (default)
-    - ColBERT (if quality is everything, i.e. Legal and Medical)
-    - cross-encoder (final re-ranking)
+  - Semantic search (overall meaning)  --> typically a BERT-based encoder
+    - bi-encoder chunk-based (default) - fast but you don't leverage the attention between prompt and documents --> low quality
+    - ColBERT (if quality is everything, i.e. Legal and Medical) - uses attention but saves a ton of vectors --> lots of storage
+    - cross-encoder (final re-ranking) - uses attention because both prompt and document are encoded at user prompt --> slow
   - Metadata filtering (date, user profile, user location, IAM, graph charts, etc.) to narrow down results from the previous two methods   
 
 On top of those, one can be creative and add other techniques to improve both the input and/or the output.
@@ -184,7 +182,7 @@ The current design, as of 2026, is that every chunk of every document in the kno
 However, there are other possible architectures which provide better quality but are much much slower:  
 - **Cross-encoder**: concatenates the prompt with each document and a relevance score is calculated. It almost always performs better than bi-encoder, but encodes each document at the moment of user prompt, making wait times pretty long, minutes maybe.  
 - **LMM re-ranking**: even more expensive than cross-encoder, performs similar results, so as of 2026 not economically sensible.
-- **ColBERT** (Contextualized late interaction over BERT): provider quality almost at the level of cross-encoding, at decent speed; the major cost is 10x more vector storage; used in legal and medical fields where accuracy is extremely important. Like bi-encoder, documents are embedded beforehand, not in chunks, but at token level; the same for the prompt. the tokens are then put into a matrix and for each row of the matrix (i.e. for each token in the prompt), the distance is calculated with each token of the document; the document token with the closest distance is identified and its distance summed up with all other closest distances between other tokens in the prompt and the tokens in the document. the sum gives a MaxSim; the documents with the best MaxSim are the relevant ones.  
+- **ColBERT** (Contextualized late interaction over BERT): provider quality almost at the level of cross-encoding, at decent speed; the major cost is 10x more vector storage; used in legal and medical fields where accuracy is extremely important. Like bi-encoder, documents are embedded beforehand, not in chunks, but at token level, like in LLMs; the same for the prompt. the tokens are then put into a matrix and for each row of the matrix (i.e. for each token in the prompt), the distance is calculated with each token of the document; the document token with the closest distance is identified and its distance summed up with all other closest distances between other tokens in the prompt and the tokens in the document. the sum gives a MaxSim; the documents with the best MaxSim are the relevant ones.  
 
   
 <img width="910" height="441" alt="image" src="https://github.com/user-attachments/assets/bf190a93-7be0-429c-95a1-6b487c37af67" />  
@@ -202,11 +200,31 @@ So essentially, the initial retrieval is kept a bit broader, to capture more rel
 <img width="250" height="236" alt="image" src="https://github.com/user-attachments/assets/72e0bdde-ab57-4be6-a18d-1b6e8a8e4d8b" />  
   
 
-
+### LLM and using the retrieved data  
+The LLM understand text at a much deeper level than a bi-encoder retriever.   
+The semantic search described above assigns one vector to a chunk of text, say, 100 words. It loses a lot of context and nuances. 
+The LLM:  
+- assigns a static vector to each token, also called first guess, like the average meaning of each token, i.e. "dog" can be animal or hot-dog or rapper, etc.   
+- then applies **Attention** to see, for each token, which other tokens in the (prompt, chunk, etc) are relevant to contextualize it  
+- then applies **feed-forward**, to edit the vector and create a totally new and unique one, which has a refined meaning of "dog" within the particular context in this prompt or chunk.  
+- it repeats this process, called **transformer** block or transformer layer, 10-100 times, until the vector perfectly explains the meaning of dog in that text, what it's doing, where it is, etc.  
    
+As you can see, the vector is much more precise than the one used in the retriever.  
+While using transformers might be 100x more expensive than using a retriever for a RAG, it seems quite obvious that this is, long term, the best way to move forward; give the LLM a document, and let the LLM do it's thing with it: analyse it, chunk it, embed it using transformers; then, when the user comes with a prompt, embed it also with transformers, and then compare the vectors. This would be the ultimate internal search engine. Maybe a pragmatic way would be to mix those, i.e. have a system that embeds the most frequently searched documents using transformers, and the long tail without.   
+  
+You k ow the the generative work of the LLM is to randomly choose tokens based on a probability distribution.  
+You have some knobs that allow you to influence this:
+- Temperature: makes the choice more deterministic (i.e. always pick the highest probability) or more creative  
+- Top-k or Top-P: choose the top k results, or the most likely until you get to 80-90 percentiles, i.e. no long tail
+- Repetition penalties, to avoid
+- Logit biases: penalize in promote specific words (i.e. less bad words, more category names for classification)
 
 
-
+  
+<img width="758" height="402" alt="image" src="https://github.com/user-attachments/assets/62492e43-0548-4212-bdbb-b9d3a70bd322" />  
+   
+<img width="696" height="260" alt="image" src="https://github.com/user-attachments/assets/2e53bafe-1f36-446c-9572-a041a1892080" />  
+  
 
   
 
