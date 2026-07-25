@@ -1,3 +1,5 @@
+[Back to the RAG repo](https://github.com/simoneghezzi/rag)  
+  
 ## Retrieval Augmented Generation (RAG) by Zain Hasan - Deeplearning.ai
 
 Retrieval augmented generation means that an LLM gets help by a retriever, that queries a knowledge base for documents that can be relevant for the prompt; the retriever adds this information to the user prompt, to augment the LLM generating the response.  
@@ -225,15 +227,51 @@ You have some knobs that allow you to influence this:
    
 <img width="696" height="260" alt="image" src="https://github.com/user-attachments/assets/2e53bafe-1f36-446c-9572-a041a1892080" />  
   
-
+### Choosing the right LLM  
+When choosing an assistant for our work, we tend to simply pick the best, latest model available: the benefit usually justifies its cost, which is typically covered by the 20 EUR/month plan (as of 2026).  
+Instead, when we build a software product, this that can massively scale the number of requests to the LLM, and go well beyond the 20/month. In these cases, a cost-benefit analysis helps save a lot of money, essentially by choosing, for each step, a cheaper LLM model, that is just as good as the task that it needs to do for that specific step. Eventually, a more capable model will then check the results and maybe fix some errors.  
   
+How can you choose the right one?  
+- Model size (number of parameters: as of 2026, frontier models have 1 trillion parameters)  
+- Latency (bigger models are slower)  
+- Cost  
+- Relevant benchmarks  
+  - you want one that is not already easy for the LLMs you are evaluating, and that is specific to the you need it for   
+  3 kinds if benchmarks:  
+  - Automatic (i.e. MMLU): lists of tasks and expected results, i.e. math problems, programming, general knowledge, etc. Find one that is close to your problem.  
+  - Human-evaluated (i.e. LLM Arena): humans are given 2 responses and asked which option they prefer. Captures nuances better than automatic tests.  
+  - LMM-as-a-judge: an LLM rates another LLM's responses; good and cheap; caveat: they prefer answers from their own family of models.  
+  
+LLMs are evolving rapidly, so be ready to swap your LLM with a newer/better/cheaper one.  
 
+### Prompt engineering  
+- Use a structured synthax such as OpenAI's messages format, a json format.  
+  
+<img width="362" height="379" alt="Screenshot 2026-07-25 at 21 02 19" src="https://github.com/user-attachments/assets/9271d38d-4f62-4de1-9f34-8545f6885e1c" />  
+  
+Roles can be system, user, or assistant:   
+- User and assistant pile up as the conversation progresses, i.e. the next prompt includes the system prompt and the previous conversation between the user and the LLM.  
+- System comes at the beginning of each prompt, and gives a set us useful instructions, such as current date, cut-off date, processes to follow, the personality and response style. Check out Anthropic's [system prompts](https://platform.claude.com/docs/en/release-notes/system-prompts) for each LLM model  
+- You can create your own system prompt for the RAG, i.e. by indicating the following:
+  - Use only retrieved documents to answer prompts
+  - Judge whether a document is relevant
+  - Cite sources in responses
 
-
-
-
-
-
+Create a **prompt template** that will define the structure of the prompt and where/how RAG content will be injected:  
+For example, you start with the system prompt, followed by the chat history, then the top 5 results from the retriever, and finally the latest user prompt that the LLM should respond to  
+  
+<img width="716" height="303" alt="Screenshot 2026-07-25 at 21 14 43" src="https://github.com/user-attachments/assets/4277cc9b-0d79-44ba-8157-c4b36e13ad72" />  
+  
+Other methods for smaller models (fronier models have it by default):
+- In-context learning: you inject examples of questions and desired answers, similar to fine-tuning the model; this cal scaled i.e. if successful answers are stored in the vector database    
+- Encourage reasoning: you allow the model to use some tokens to reason before giving the answer (**reasoning model**); Similarly, **chain-of-thought** tells the LLM to first plan, then execute each step of the plan  
+  - Some providers give access to the reasoning part, useful for debugging, others don't  
+  - Reasoning adds latency and is more expensive, but quality of responses of course increases  
+  
+**Context window management** grows quickly, so prune context in your design:  
+- RAG results of previous answers  
+- reasoning tokens of previous answers  
+- keep the last 5-10 turns in the chat, or have a separate LLM summarize older questions and answers   
 
 
  
