@@ -273,5 +273,24 @@ Other methods for smaller models (fronier models have it by default):
 - reasoning tokens of previous answers  
 - keep the last 5-10 turns in the chat, or have a separate LLM summarize older questions and answers   
 
+**Hallucinations** are impossible to fully avoid even in RAGs, simply because LLMs are probabilistic models. However, there are methods to minimize them:  
+- In the system prompt, require the LLM to only ground its responses on the retrieved information  
+- Citing sources can help you double-check hallucinations, but this is also a difficult task for an LLM  
+- One solution can be to use another LLM or tool (i.e. ContextCite) to check the citation and verify if this is actually correct, or add a step to the pipeline, where the LLM itself calls the cites chunk and verifies that it is correct.  
+  
+The first and last step when working with the LLM part of a RAG is to evaluate its performance. The LLM needs to:  
+- check the responses from the retriever, ideally remove some irrelevant ones  
+- respond clearly, incorporating the relevant informatio and citing sources  
+- the open source library **ragas** provides some help  
+
+### Agentic RAGs 
+As anticipated, you want to use different LLMs to perform one specific task each; this saves you money and can produce fast responses with low latency.  
+One way is to **fine-tune small models** to produce such specialized behavior; fine-tuning does not teach the LLM new knowledge, but changes it's behavior and the way it responds, i.e. can generate yes/no outputs, use specific terms, etc. Learning to fine-tune models requires a recommended separate course. Otherwise, many fine-tuned models are also available on Hugging Face and elsewhere.    
+  
+<img width="760" height="390" alt="Screenshot 2026-07-25 at 23 38 50" src="https://github.com/user-attachments/assets/89ae2eda-fb04-4641-8e12-6895a34fd1c5" />  
+  
+
+
+
 
  
