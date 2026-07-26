@@ -291,6 +291,42 @@ One way is to **fine-tune small models** to produce such specialized behavior; f
   
 
 
+### Moving your RAG to PROD
+
+Production poses different challenges than prototyping:   
+- Scaling with more traffic: more users can highlight unexpected issues and bottlenecks, increasing latency and load, and costs
+- Unpredicted prompts, with system struggling with those, potentially providing wrong or un-desired answers  
+- Security and privacy: malicious actors can try to exploit your system to give information, get free stuff, or understand your code to copy your business  
+- Real world data is often messy  
+  
+<img width="440" height="352" alt="Screenshot 2026-07-26 at 10 35 52" src="https://github.com/user-attachments/assets/8a336f0a-3683-4eb3-88c1-08208c1e9270" />  
+  
+A robust observability system helps you deal with most of these. These metrics typically include:  
+- Standard software performance metrics: latency, throughput, memory and CPU usage
+- Quality metrics: user satisfaction and system output quality
+- Typically grouped averages, but also detailed logs, to dive deeper
+- In case of professional products, AB testing would also help
+- System-level (to see what is problems you might have) vs. component level (to dive deeper to which component is causing it) 
+
+Software metrics can be collected cheaply, code-based; quality typically is more expensive to collect, and typically includes human-based (very expensive) and LLM-based (moderately expensive).  
+  
+<img width="890" height="415" alt="Screenshot 2026-07-26 at 11 31 46" src="https://github.com/user-attachments/assets/42259a72-c2db-45ce-a646-48ac11ace019" />  
+  
+<img width="888" height="417" alt="Screenshot 2026-07-26 at 11 34 17" src="https://github.com/user-attachments/assets/aeb1cad0-1b23-4615-9095-655defdf43d1" />  
+  
+Typical tools for code-based monitoring include:
+- Datadog and Grafana, for typical measures such CPU and memory usage
+- Phoenix (by Arize) to track details of the entire RAG process; it's integrated with RAGAS and can therefore measure some quality metrics as well, including the ability to test your own prompts and see how they perform. It can also AB test changes to your system.
+  
+<img width="85" height="93" alt="Screenshot 2026-07-26 at 12 39 55" src="https://github.com/user-attachments/assets/3ab8fbdf-2e9e-4227-8123-327d6754f7e3" />  
+  
+<img width="856" height="451" alt="Screenshot 2026-07-26 at 12 38 18" src="https://github.com/user-attachments/assets/d697dae3-ca38-4026-90fa-db3d389e6309" />  
+  
+<img width="209" height="321" alt="Screenshot 2026-07-26 at 12 35 16" src="https://github.com/user-attachments/assets/79b67c35-0484-4557-9a15-9dabd378ac80" />  
+  
+<img width="858" height="257" alt="Screenshot 2026-07-26 at 12 35 48" src="https://github.com/user-attachments/assets/00c0344a-b187-4da7-9d86-25abd383a42f" />
+  
+A crucual step to create good evals, is to keep memory of previous prompts and responses, to have a baseline that you can compare to when making changes to your RAG.  
 
 
  
