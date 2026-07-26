@@ -321,9 +321,7 @@ Typical tools for code-based monitoring include:
 <img width="85" height="93" alt="Screenshot 2026-07-26 at 12 39 55" src="https://github.com/user-attachments/assets/3ab8fbdf-2e9e-4227-8123-327d6754f7e3" />  
   
 <img width="856" height="451" alt="Screenshot 2026-07-26 at 12 38 18" src="https://github.com/user-attachments/assets/d697dae3-ca38-4026-90fa-db3d389e6309" />  
-  
-<img width="209" height="321" alt="Screenshot 2026-07-26 at 12 35 16" src="https://github.com/user-attachments/assets/79b67c35-0484-4557-9a15-9dabd378ac80" />  
-  
+    
 <img width="858" height="257" alt="Screenshot 2026-07-26 at 12 35 48" src="https://github.com/user-attachments/assets/00c0344a-b187-4da7-9d86-25abd383a42f" />
   
 A crucual step to create good evals, is to keep memory of previous prompts and responses, to have a baseline that you can compare to when making changes to your RAG.  
