@@ -303,7 +303,11 @@ Production poses different challenges than prototyping:
   
 A robust observability system helps you deal with most of these. These metrics typically include:  
 - Standard software performance metrics: latency, throughput, memory and CPU usage
-- Quality metrics: user satisfaction and system output quality
+- Quality metrics: user satisfaction and system output quality, such as:
+  - Context Precision
+  - Chunks retrieved (ideally around 5)
+  - Answer relevance
+  - Faithfulness (given the text retrieved, how faithful the LLM is to those)
 - Typically grouped averages, but also detailed logs, to dive deeper
 - In case of professional products, AB testing would also help
 - System-level (to see what is problems you might have) vs. component level (to dive deeper to which component is causing it) 
@@ -324,7 +328,8 @@ Typical tools for code-based monitoring include:
     
 <img width="858" height="257" alt="Screenshot 2026-07-26 at 12 35 48" src="https://github.com/user-attachments/assets/00c0344a-b187-4da7-9d86-25abd383a42f" />
   
-A crucual step to create good evals, is to keep memory of previous prompts and responses, to have a baseline that you can compare to when making changes to your RAG.  
+A crucial step to create good evals, is to keep memory of prompts and responses as they are submitted to the system, to have a baseline that you can compare to when making changes to your RAG.  
+In Trace, you want to track the prompt and the answer, but also additional details
 
 
  
