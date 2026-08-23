@@ -6,10 +6,10 @@ Traditionally, parsing was OCR + regex; today, it is typically done by an LLM Ag
 OCR does not understand characters, i.e. a header vs. a value, totals, tables, footnote,etc.  
 The LLM Agent uses the OCR as a tool and then makes sense of it, i.e. find the total amount in an invoice.  
 
-OCR takes images and produced text, with no understanding of it.  
+OCR takes 2-dimensional images and produces 1-dimensional text, with no understanding of it.  
 Typically works in 2 phases:  
 1. clean image  
-2. pattern match to recognize characters  
+2. pattern match to recognize **printed** characters (hand-writing is currently less accurate and requires separate training) 
   
 Among many OCR products, 2 represent the different evolution phases:
 - **Tesseract** is a mix rule-based + deep learning model, with a lot of programming behind, developed by HP in the 1980's as rule-based only,  open sourced in 2005, further developed by google to add the deep learning part.
@@ -25,6 +25,43 @@ See how PaddleOCR first processes the image (i.e. background, rotation) before r
 <img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/a41a9af3-e174-4118-a8c6-7adbb39f6f79" />
 
 <img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/8528fc1a-3bb3-4e3e-b555-984d6f98a73a" />
+  
+OCR is the foundational step, upon which all further data engineering sits: an error in the OCR can make it impossible to all downstream processes and tools to interpret the document correctly. Let's see this in more detail and how this can be mitigated:  
+
+- **Agent:** Adding the agentic LLM on top of PaddleOCR can help make sense of the context and correct some mistakes. In the example below, the OCR misinterpretes the number of FLOPS (i.e. 1020 instead of 10^20), but the LLM corrects, as this is the typical magnitude when talking about FLOPS:  
+  
+<img width="781" height="526" alt="image" src="https://github.com/user-attachments/assets/c1f912d1-eb3c-4477-802c-9415e2e53277" />  
+  
+<img width="810" height="465" alt="image" src="https://github.com/user-attachments/assets/f2f1087a-a59f-4616-a72e-303ee88ce5b7" />  
+  
+However, when the OCR
+
+- **Layout detection (or LDA = document layout analysis):** a separate neural net that reads the image, not looking for text, but to objects such as title, footnote, caption, table, charts, etc. i.e. PaddleOCR has a library that detects layout of the pages:  
+  
+<img width="786" height="893" alt="image" src="https://github.com/user-attachments/assets/b70ec963-c60f-44e9-9052-9cda29753dc2" />  
+  
+<img width="781" height="900" alt="image" src="https://github.com/user-attachments/assets/e0ab826c-bd33-41e7-a447-28eff0c39d12" />  
+  
+However, this is not perfect, as you can see here below, it should split 2 tables, but considers them as one:  
+  
+<img width="627" height="772" alt="image" src="https://github.com/user-attachments/assets/dfb2fca4-438a-4758-9ddb-964d48edc498" />  
+  
+- **Reading order detection:** determines the correct sequence to read the layout components; Microsoft open sourced **LayoutReader**, trained on half a million bank documents, which predicts the reading order well.  
+  
+<img width="552" height="356" alt="image" src="https://github.com/user-attachments/assets/8cbd94ce-fd09-4046-a0ea-ae87d2732951" />  
+  
+Still, charts, diagrams and other visual representations like the one below cannot be interpreted, the message is not really understood:  
+  
+<img width="784" height="659" alt="Screenshot 2026-08-23 at 12 25 28" src="https://github.com/user-attachments/assets/4d842951-3730-4606-83d4-ccb54b64252a" />
+  
+- This has been tackled with specialized models, i.e. one for forms, one for tables, ove for hand-writing, etc.  
+- Today, VLMs **(Vision-Language Models)** seem to be able to unify all such tools in one; a VLM splits the image in small patches, converts each to a random vector, then applies self-attention to produce the final vector representation. These vectors are sent to a projector that magically converts them to some sort of vecor(s) that the LLM can interpret. The LLM then produces a textual desription of the image. Essentially, it's like an LLM, but with a visual step in front of it. VLMs can do a good job but today have limitations; the ideal approach is to combine layout detection with VLMs, so that i.e. each layout component is given to the VLM separately, so the VLM does not get confused  
+  
+<img width="750" height="368" alt="image" src="https://github.com/user-attachments/assets/b61db470-23f0-49a5-a05e-bb2bf4ba7d02" />  
+  
+<img width="758" height="360" alt="image" src="https://github.com/user-attachments/assets/769f9ac3-0e1b-490c-9b10-ea22aff32c98" />
+
+
 
 
 
