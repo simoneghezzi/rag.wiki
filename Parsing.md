@@ -1,0 +1,25 @@
+## [Document AI: From OCR to Agentic Doc Extraction](https://www.deeplearning.ai/courses/document-ai-from-ocr-to-agentic-doc-extraction)
+
+Document parsing is about extracting structured, machine-readable data, such as markdown or HTML (for humans and LLMs) or JSON (for analytics), and meaning from unstructured documents designed for humans, such as pdf, word, powerpoint, images, etc.  
+Traditionally, parsing was OCR + regex; today, it is typically done by an LLM Agent, that uses OCR and other tools to do the job. the LLM is the brain, OCR the eyes, and other tools can be the hands. The LLM uses a sort of ReAct (Reason-->Act) loop, there it understands the user intent, reasons about it, calls tools as needed, and finally observe the results, in a user-readable loop that allows both the agent to correct himself, but also the programmer to de-bug it and improve its performance.  
+    
+OCR does not understand characters, i.e. a header vs. a value, totals, tables, footnote,etc.  
+The LLM Agent uses the OCR as a tool and then makes sense of it, i.e. find the total amount in an invoice.  
+
+OCR takes images and produced text, with no understanding of it.  
+Typically works in 2 phases:  
+1. clean image  
+2. pattern match to recognize characters  
+  
+Among many OCR products, 2 represent the different evolution phases:
+- **Tesseract** is a rule-based model, with a lot of pgogramming behind, developed by HP in the 1980's and open sourced in 2005
+- **PaddleOCR** is deep learning based, and essentially adds a couple of steps at the beginning, where it first detects text in the image, then tries to make sense of it
+
+<img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/1bdcf2a1-8631-4b77-ae88-f9c5773012bc" />
+
+<img width="650" height="350" alt="image" src="https://github.com/user-attachments/assets/91d6e036-1f82-4d34-8e27-19cfa895d98f" />
+
+
+
+ 
+
