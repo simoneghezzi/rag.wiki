@@ -12,12 +12,14 @@ Typically works in 2 phases:
 2. pattern match to recognize characters  
   
 Among many OCR products, 2 represent the different evolution phases:
-- **Tesseract** is a rule-based model, with a lot of pgogramming behind, developed by HP in the 1980's and open sourced in 2005
-- **PaddleOCR** is deep learning based, and essentially adds a couple of steps at the beginning, where it first detects text in the image, then tries to make sense of it
+- **Tesseract** is a mix rule-based + deep learning model, with a lot of programming behind, developed by HP in the 1980's as rule-based only,  open sourced in 2005, further developed by google to add the deep learning part.
+- **PaddleOCR** is deep learning based, and essentially adds a couple of steps at the beginning, where it first detects text in the image, cleans the backfround, rotates the while image or parts of it to make it horizontal, and only then then tries to make sense of it. It scores better than Tesseract, but requires more CPU/GPU.
 
 <img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/1bdcf2a1-8631-4b77-ae88-f9c5773012bc" />
-
+---
 <img width="650" height="350" alt="image" src="https://github.com/user-attachments/assets/91d6e036-1f82-4d34-8e27-19cfa895d98f" />
+---
+<img width="778" height="900" alt="image" src="https://github.com/user-attachments/assets/8528fc1a-3bb3-4e3e-b555-984d6f98a73a" />
 
 
 
