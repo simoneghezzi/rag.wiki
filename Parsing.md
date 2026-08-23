@@ -19,7 +19,9 @@ Among many OCR products, 2 represent the different evolution phases:
 ---
 <img width="650" height="350" alt="image" src="https://github.com/user-attachments/assets/91d6e036-1f82-4d34-8e27-19cfa895d98f" />
 ---
-<img width="778" height="900" alt="image" src="https://github.com/user-attachments/assets/8528fc1a-3bb3-4e3e-b555-984d6f98a73a" />
+<img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/a41a9af3-e174-4118-a8c6-7adbb39f6f79" />
+---
+<img width="400" height="450" alt="image" src="https://github.com/user-attachments/assets/8528fc1a-3bb3-4e3e-b555-984d6f98a73a" />
 
 
 
