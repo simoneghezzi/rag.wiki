@@ -1,9 +1,9 @@
-## [Document AI: From OCR to Agentic Doc Extraction](https://www.deeplearning.ai/courses/document-ai-from-ocr-to-agentic-doc-extraction)
-
 **Executive summary:** the goal is to produce, for each page of the document, a clean markdown file, with titles, text, tables formatted as markdown tables, charts descripted in text format; then, a list of chunks, where each chunk is an element of the layout of the page: a paragraph, a table, a chart, etc.  
 Each chunk contains metadata, including a reference to the page where the data came from, the coordinates of the chunk within the page image, so that retrieval can then show a photo of the chunk within the page; in this way, the user can validate the response to her question.  
   
 <img width="633" height="183" alt="Screenshot 2026-08-29 at 12 26 04" src="https://github.com/user-attachments/assets/3f76960a-f26c-4d07-9500-08c85117ab78" />
+  
+## [Document AI: From OCR to Agentic Doc Extraction](https://www.deeplearning.ai/courses/document-ai-from-ocr-to-agentic-doc-extraction)  
   
 Document parsing is about extracting structured, machine-readable data, such as markdown or HTML (for humans and LLMs) or JSON (for analytics), and meaning from unstructured documents designed for humans, such as pdf, word, powerpoint, images, etc.  
 Traditionally, parsing was OCR + regex; today, it is typically done by an LLM Agent, that uses OCR and other tools to do the job. the LLM is the brain, OCR the eyes, and other tools can be the hands. The LLM uses a sort of ReAct (Reason-->Act) loop, there it understands the user intent, reasons about it, calls tools as needed, and finally observe the results, in a user-readable loop that allows both the agent to correct himself, but also the programmer to de-bug it and improve its performance.  
