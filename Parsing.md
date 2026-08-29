@@ -12,8 +12,8 @@ Typically works in 2 phases:
 2. pattern match to recognize **printed** characters (hand-writing is currently less accurate and requires separate training) 
   
 Among many OCR products, 2 represent the different evolution phases:
-- **Tesseract** is a mix rule-based + deep learning model, with a lot of programming behind, developed by HP in the 1980's as rule-based only,  open sourced in 2005, further developed by google to add the deep learning part.
-- **PaddleOCR** is deep learning based, and essentially adds a couple of steps at the beginning, where it first detects text in the image, cleans the backfround, rotates the while image or parts of it to make it horizontal, and only then then tries to make sense of it. It scores better than Tesseract, but requires more CPU/GPU.
+- **Tesseract** is a mix rule-based + deep learning model, with a lot of programming behind, developed by HP in the 1980's as rule-based only,  open sourced in 2005, further developed by Google to add the deep learning part.
+- **PaddleOCR** is deep learning based, and essentially adds a couple of steps at the beginning, where it first detects text in the image, cleans the background, rotates the while image or parts of it to make it horizontal, and only then then tries to make sense of it. It scores better than Tesseract, but requires more CPU/GPU.
   
 Today's options:  
 <img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/1bdcf2a1-8631-4b77-ae88-f9c5773012bc" />
