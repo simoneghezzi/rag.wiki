@@ -1,4 +1,5 @@
-**Executive summary:** the goal is to produce clean text that will be read by a RAG, an LLM, and by humans.  
+## Executive summary:  
+The goal is to produce clean text that will be read by a RAG, an LLM, and by humans.  
 For each page of the document, we want to produce:
 - a clean, human-readable markdown file for humans and the LLM, with titles, text, tables formatted as markdown tables, charts descripted in text format; Ideally, it contains the chunk IDs, invisible HTML tags, for easy search if needed  
   
@@ -8,7 +9,8 @@ For each page of the document, we want to produce:
   
 <img width="633" height="183" alt="Screenshot 2026-08-29 at 12 26 04" src="https://github.com/user-attachments/assets/3f76960a-f26c-4d07-9500-08c85117ab78" />
   
-## [Document AI: From OCR to Agentic Doc Extraction](https://www.deeplearning.ai/courses/document-ai-from-ocr-to-agentic-doc-extraction)  
+## Document AI: From OCR to Agentic Doc Extraction   
+[see course on Deeplearning.ai](https://www.deeplearning.ai/courses/document-ai-from-ocr-to-agentic-doc-extraction)  
   
 Document parsing is about extracting structured, machine-readable data, such as markdown or HTML (for humans and LLMs) or JSON (for analytics), and meaning from unstructured documents designed for humans, such as pdf, word, powerpoint, images, etc.  
 Traditionally, parsing was OCR + regex; today, it is typically done by an LLM Agent, that uses OCR and other tools to do the job. the LLM is the brain, OCR the eyes, and other tools can be the hands. The LLM uses a sort of ReAct (Reason-->Act) loop, there it understands the user intent, reasons about it, calls tools as needed, and finally observe the results, in a user-readable loop that allows both the agent to correct himself, but also the programmer to de-bug it and improve its performance.  
