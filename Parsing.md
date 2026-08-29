@@ -54,7 +54,7 @@ Still, charts, diagrams and other visual representations like the one below cann
   
 <img width="784" height="659" alt="Screenshot 2026-08-23 at 12 25 28" src="https://github.com/user-attachments/assets/4d842951-3730-4606-83d4-ccb54b64252a" />
   
-- This has been tackled with specialized models, i.e. one for forms, one for tables, ove for hand-writing, etc.  
+- This has been tackled with specialized models, i.e. one for forms, one for tables, one for hand-writing, etc.  
 - Today, VLMs **(Vision-Language Models)** seem to be able to unify all such tools in one; a VLM splits the image in small patches, converts each to a random vector, then applies self-attention to produce the final vector representation. These vectors are sent to a projector that magically converts them to some sort of vecor(s) that the LLM can interpret. The LLM then produces a textual desription of the image. Essentially, it's like an LLM, but with a visual step in front of it. VLMs can do a good job but today have limitations; the ideal approach is to combine layout detection with VLMs, so that i.e. each layout component is given to the VLM separately, so the VLM does not get confused  
   
 <img width="750" height="368" alt="image" src="https://github.com/user-attachments/assets/b61db470-23f0-49a5-a05e-bb2bf4ba7d02" />  
