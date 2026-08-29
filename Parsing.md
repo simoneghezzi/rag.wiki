@@ -1,6 +1,9 @@
 **Executive summary:** the goal is to produce clean text that will be read by a RAG, an LLM, and by humans.  
 For each page of the document, we want to produce:
-- a clean, human-readable markdown file for humans and the LLM, with titles, text, tables formatted as markdown tables, charts descripted in text format;
+- a clean, human-readable markdown file for humans and the LLM, with titles, text, tables formatted as markdown tables, charts descripted in text format; Ideally, it contains the chunk IDs, invisible HTML tags, for easy search if needed  
+  
+<img width="971" height="484" alt="Screenshot 2026-08-29 at 15 36 37" src="https://github.com/user-attachments/assets/09149ae3-5092-4eeb-8bb6-ff89f058b03c" />
+  
 - A JSON dictionary with a list of chunks for the RAG, where each chunk is an element of the layout of the page: a paragraph, a table, a chart, etc. Each text will be then embedded into a vector (i.e. of size 1000+). Each chunk contains metadata, including a reference to the page where the data came from, the coordinates of the chunk within the page image, so that retrieval can then show a photo of the chunk within the page; in this way, the user can validate the response to her question.  
   
 <img width="633" height="183" alt="Screenshot 2026-08-29 at 12 26 04" src="https://github.com/user-attachments/assets/3f76960a-f26c-4d07-9500-08c85117ab78" />
