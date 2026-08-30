@@ -1,6 +1,8 @@
 ## Executive summary:  
 The goal is to produce clean text that will be read by one or more of the following: a database (called field-extraction or key-value-pair extraction), a RAG, an LLM, a person.  
-Both a database and a RAG tend to like the JSON structure, while LLMs and humans tend to prefer Markdown.     
+Each of them is a separate use case; however, for now we can approximate as follows:  
+- database and RAG --> JSON structure
+- LLM and human --> Markdown.     
 For each page of the document, we want to produce:  
 - a clean, human-readable markdown file for humans and the LLM, with titles, text, tables formatted as markdown tables, charts descripted in text format; Ideally, it contains the chunk IDs, invisible HTML tags, for easy search if needed  
   
