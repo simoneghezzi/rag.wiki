@@ -37,9 +37,10 @@ Today, the goal is the same (image to text). However, an LLM Agent uses differen
   
 The LLM is the brain, OCR and other tools are the eyes, and other tools can be the hands. The LLM uses a sort of ReAct (Reason-->Act) loop, there it understands the user intent, reasons about it, calls tools as needed, and finally observe the results, in a user-readable loop that allows both the agent to correct himself, but also the programmer to de-bug it and improve its performance.  
     
-Among many OCR products, 2 represent the different evolution phases:
-- **Tesseract** is a mix rule-based + deep learning model, with a lot of programming behind, developed by HP in the 1980's as rule-based only,  open sourced in 2005, further developed by Google to add the deep learning part.
-- **PaddleOCR** is deep learning based, and essentially adds a couple of steps at the beginning, where it first detects text in the image, cleans the background, rotates the while image or parts of it to make it horizontal, and only then then tries to make sense of it. It scores better than Tesseract, but requires more CPU/GPU.
+### OCR
+OCR started as rule-based and evolved into deep-learning based. Among many OCR products, 2 represent the evolution of OCR:
+- **Tesseract**, developed by HP in the 1980's, started as rule-based, with a lot of programming behind; open sourced in 2005, further developed by Google, that added a deep learning component to it.
+- **PaddleOCR** is native deep-learning based, adds a couple of steps at the beginning, where it first detects text in the image, cleans the background, rotates/straightens the text in the image, and only then applies the (deep-learning-based) character recognition. It scores better than Tesseract, but requires more CPU/GPU.
   
 Today's options:  
 <img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/1bdcf2a1-8631-4b77-ae88-f9c5773012bc" />
