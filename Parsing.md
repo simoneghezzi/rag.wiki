@@ -1,5 +1,5 @@
 ## Executive summary:  
-The goal is to produce clean text that will be read by a RAG, an LLM, and by humans.  
+The goal is to produce clean text that will be read by one or more of the following: a RAG, an LLM, a database, a person.  
 For each page of the document, we want to produce:
 - a clean, human-readable markdown file for humans and the LLM, with titles, text, tables formatted as markdown tables, charts descripted in text format; Ideally, it contains the chunk IDs, invisible HTML tags, for easy search if needed  
   
