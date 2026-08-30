@@ -1,8 +1,11 @@
-## Executive summary:  
+## Document AI: From OCR to Agentic Doc Extraction   
+[see course on Deeplearning.ai](https://www.deeplearning.ai/courses/document-ai-from-ocr-to-agentic-doc-extraction) 
+
+### Executive summary:  
 The goal is to produce clean text that will be read by one or more of the following: a database (called field-extraction or key-value-pair extraction), a RAG, an LLM, a person.  
 Each of them is a separate use case; however, for now we can approximate as follows:  
   - database and RAG --> JSON structure  
-  - LLM and human --> Markdown  
+  - LLM and human --> Markdown (or sometimes HTML) 
 
 In order to cover all 4 use cases, for each page of the document, we want to produce:  
   - **a clean, human-readable markdown** file for humans and the LLM, with titles, text, tables formatted as markdown tables, charts descripted in text format; Ideally, it contains the chunk IDs, invisible HTML tags, for easy search if needed  
@@ -16,20 +19,24 @@ In order to cover all 4 use cases, for each page of the document, we want to pro
 <img width="1208" height="291" alt="Screenshot 2026-08-29 at 15 40 41" src="https://github.com/user-attachments/assets/bb82edaf-e2dc-4d90-85e2-803b8914b3f2" />
   
   
-## Document AI: From OCR to Agentic Doc Extraction   
-[see course on Deeplearning.ai](https://www.deeplearning.ai/courses/document-ai-from-ocr-to-agentic-doc-extraction)  
+### Course notes:  
   
 Document parsing is about extracting structured, machine-readable data, such as markdown or HTML (for humans and LLMs) or JSON (for analytics), and meaning from unstructured documents designed for humans, such as pdf, word, powerpoint, images, etc.  
-Traditionally, parsing was OCR + regex; today, it is typically done by an LLM Agent, that uses OCR and other tools to do the job. the LLM is the brain, OCR the eyes, and other tools can be the hands. The LLM uses a sort of ReAct (Reason-->Act) loop, there it understands the user intent, reasons about it, calls tools as needed, and finally observe the results, in a user-readable loop that allows both the agent to correct himself, but also the programmer to de-bug it and improve its performance.  
-    
-OCR does not understand characters, i.e. a header vs. a value, totals, tables, footnote,etc.  
-The LLM Agent uses the OCR as a tool and then makes sense of it, i.e. find the total amount in an invoice.  
-
-OCR takes 2-dimensional images and produces 1-dimensional text, with no understanding of it.  
-Typically works in 2 phases:  
-1. clean image  
-2. pattern match to recognize **printed** characters (hand-writing is currently less accurate and requires separate training) 
+The goal is to convert 2-dimensional images to 1-dimensional text. 
+Traditionally, parsing was OCR + regex: the OCR had the only task to identify single characters(*) in the image, and regex would extract the desired information, rule-based. So OCR did not understand the meaning of words, let alone sentences; it would just convert parts of the image into characters.  
   
+*(\*) Different OCRs are used for printed vs. hand-written text. Hand-writing recognition is currently less accurate (i.e. 80% vs. 98% printed) and requires separate training.*      
+
+Today, the goal is the same (image to text). However, an LLM Agent uses different visual tools to:
+1. Clean the image, i.e. straighten text, increase contract, correct the curve of a page (if scanned from a book), etc.
+2. Understand the layout of the document, text, tables, charts, columns, titles, headers, footers, etc.
+3. Interpret each of them individually, using not only a traditional OCR, but also VLMs (visual language models) to interpret tables, charts and images. 
+4. Sequence these objects within the page, i.e. which one goes first, second, etc. in the reading order
+5. Make sense of the text: correct OCR errors based on the context, find the total amount in an invoice, link layout objects with one-another (i.e. this legend belongs to this chart).
+6. Output the markdown, HTML, JSON with the format desired, i.e. chunking, embedding, etc.  
+  
+The LLM is the brain, OCR and other tools are the eyes, and other tools can be the hands. The LLM uses a sort of ReAct (Reason-->Act) loop, there it understands the user intent, reasons about it, calls tools as needed, and finally observe the results, in a user-readable loop that allows both the agent to correct himself, but also the programmer to de-bug it and improve its performance.  
+    
 Among many OCR products, 2 represent the different evolution phases:
 - **Tesseract** is a mix rule-based + deep learning model, with a lot of programming behind, developed by HP in the 1980's as rule-based only,  open sourced in 2005, further developed by Google to add the deep learning part.
 - **PaddleOCR** is deep learning based, and essentially adds a couple of steps at the beginning, where it first detects text in the image, cleans the background, rotates the while image or parts of it to make it horizontal, and only then then tries to make sense of it. It scores better than Tesseract, but requires more CPU/GPU.
