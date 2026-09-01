@@ -1,15 +1,15 @@
 [Back to the RAG repo](https://github.com/simoneghezzi/rag)  
   
-Notes from courses:
+#### Notes from courses:
 - [Retrieval Augmented Generation (RAG)](https://github.com/simoneghezzi/rag/wiki/RAG), by Zain Hasan - Deeplearning.ai  
 - [Document AI: From OCR to Agentic Doc Extraction](https://github.com/simoneghezzi/rag/wiki/Parsing), by LandingAI - Deeplearning.ai
 
-Philosophy and architecture:  
+#### Philosophy and architecture:  
 The goal is to perform an almost SOTA digitalization of small and large text content.  
 The architecture is as follows:  
 - The input is normally some PDF; if it's scanned from a paper book, it is a searchable pdf with 300dpi or more, good contrast, straight text, and reduced transparency of the background. 
 - The PDF is then sent through simple OCR, or a VLM or other layout aware tools if images, columns, tables, graphs etc. are present.
-- 3 outputs:   
+- 4 outputs:   
   - *Markdown:* one Markdown document with page reference and the titles and subtitles, and with images and charts also present in their original form, but with the alt text also present, so that an LLM can read it and a human can read it.   
   - *HTML:* since many users cannot read Markdown files unless they have the right software, we do also an HTML version that can be opened in every browser.   
   - *JSON:* a JSON file is created with chunking, bounding boxes, etc., so that the text can be searched by a RAG even if it's large  
